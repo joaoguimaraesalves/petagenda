@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PetAgenda - Tutores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 PetAgenda</h1>
+    <div><span id="usuario-logado"></span> <button onclick="sair()">Sair</button></div>
+  </header>
+  <nav>
+    <a href="agendamentos.html">Agendamentos</a>
+    <a href="tutores.html" class="ativa">Tutores</a>
+    <a href="pets.html">Pets</a>
+    <a href="servicos.html">Serviços</a>
+  </nav>
+
+  <main>
+    <h2>Tutores</h2>
+
+    <form id="formulario">
+      <label>Nome <input id="nome" required></label>
+      <label>CPF <input id="cpf" required placeholder="000.000.000-00"></label>
+      <label>Telefone <input id="telefone" required></label>
+      <label>E-mail <input id="email" type="email"></label>
+      <div class="acoes-form">
+        <button type="submit" id="botao-salvar">Cadastrar</button>
+        <button type="button" class="secundario" onclick="limparFormulario()">Limpar</button>
+      </div>
+    </form>
+    <p id="mensagem"></p>
+
+    <table>
+      <thead>
+        <tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>E-mail</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="tutores.js"></script>
+</body>
+</html>

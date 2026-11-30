@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetAgenda - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tela-login">
+  <form id="form-login" class="cartao-login">
+    <h1>🐾 PetAgenda</h1>
+    <p class="subtitulo">Agenda do pet shop</p>
+
+    <label>E-mail
+      <input type="email" id="email" required autocomplete="username" value="admin@petagenda.com">
+    </label>
+    <label>Senha
+      <input type="password" id="senha" required autocomplete="current-password">
+    </label>
+
+    <button type="submit">Entrar</button>
+    <p id="mensagem" class="mensagem-erro"></p>
+  </form>
+
+  <script src="api.js"></script>
+  <script>
+    // Se já existe token salvo, vai direto para a agenda.
+    if (obterToken()) window.location.href = "agendamentos.html";
+
+    document.getElementById("form-login").addEventListener("submit", async (evento) => {
+      evento.preventDefault(); // impede o navegador de recarregar a página
+      const mensagem = document.getElementById("mensagem");
+      mensagem.textContent = "";
+
+      try {
+        await login(
+          document.getElementById("email").value,
+          document.getElementById("senha").value
+        );
+        window.location.href = "agendamentos.html";
+      } catch (erro) {
+        mensagem.textContent = erro.message; // ex.: "E-mail ou senha inválidos."
+      }
+    });
+  </script>
+</body>
+</html>

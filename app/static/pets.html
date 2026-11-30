@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PetAgenda - Pets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 PetAgenda</h1>
+    <div><span id="usuario-logado"></span> <button onclick="sair()">Sair</button></div>
+  </header>
+  <nav>
+    <a href="agendamentos.html">Agendamentos</a>
+    <a href="tutores.html">Tutores</a>
+    <a href="pets.html" class="ativa">Pets</a>
+    <a href="servicos.html">Serviços</a>
+  </nav>
+
+  <main>
+    <h2>Pets</h2>
+
+    <form id="formulario">
+      <label>Nome <input id="nome" required></label>
+      <label>Espécie <input id="especie" required placeholder="Cachorro, Gato..."></label>
+      <label>Raça <input id="raca"></label>
+      <label>Tutor <select id="tutor" required></select></label>
+      <div class="acoes-form">
+        <button type="submit" id="botao-salvar">Cadastrar</button>
+        <button type="button" class="secundario" onclick="limparFormulario()">Limpar</button>
+      </div>
+    </form>
+    <p id="mensagem"></p>
+
+    <table>
+      <thead>
+        <tr><th>Nome</th><th>Espécie</th><th>Raça</th><th>Tutor</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="pets.js"></script>
+</body>
+</html>

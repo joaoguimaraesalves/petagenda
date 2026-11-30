@@ -1,0 +1,17 @@
+# Ambiente e segredos
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bancos locais
+*.db
+
+# Sistema / IDE
+.DS_Store
+.vscode/
+.idea/

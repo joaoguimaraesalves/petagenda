@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PetAgenda - Agendamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 PetAgenda</h1>
+    <div><span id="usuario-logado"></span> <button onclick="sair()">Sair</button></div>
+  </header>
+  <nav>
+    <a href="agendamentos.html" class="ativa">Agendamentos</a>
+    <a href="tutores.html">Tutores</a>
+    <a href="pets.html">Pets</a>
+    <a href="servicos.html">Serviços</a>
+  </nav>
+
+  <main>
+    <h2>Agendamentos</h2>
+    <p class="dica">Segunda a sábado, das 08:00 às 18:00. O horário de término é calculado pela duração do serviço.</p>
+
+    <form id="formulario">
+      <label>Pet <select id="pet" required></select></label>
+      <label>Serviço <select id="servico" required></select></label>
+      <label>Data e hora <input id="inicio" type="datetime-local" required></label>
+      <label>Observação <input id="observacao"></label>
+      <div class="acoes-form">
+        <button type="submit" id="botao-salvar">Agendar</button>
+        <button type="button" class="secundario" onclick="limparFormulario()">Limpar</button>
+      </div>
+    </form>
+    <p id="mensagem"></p>
+
+    <table>
+      <thead>
+        <tr><th>Início</th><th>Fim</th><th>Pet</th><th>Serviço</th><th>Status</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="agendamentos.js"></script>
+</body>
+</html>

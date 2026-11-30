@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+}
+
+/* ---------- Login ---------- */
+.tela-login { display: grid; place-items: center; min-height: 100vh; }
+.cartao-login {
+  width: 320px; padding: 32px; background: #fff;
+  border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.cartao-login h1 { margin: 0; text-align: center; color: #2f6f4f; }
+.subtitulo { margin: 0 0 8px; text-align: center; color: #6b7280; }
+
+/* ---------- Componentes ---------- */
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+input, select {
+  padding: 9px 10px; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 14px;
+}
+button {
+  padding: 9px 14px; border: 0; border-radius: 6px; cursor: pointer;
+  background: #2f6f4f; color: #fff; font-weight: 600;
+}
+button:hover { filter: brightness(1.1); }
+button.secundario { background: #e4e7eb; color: #1f2933; }
+button.perigo { background: #c53030; }
+button.pequeno { padding: 5px 9px; font-size: 13px; }
+#mensagem { min-height: 18px; margin: 10px 0 0; white-space: pre-line; }
+.mensagem-erro { color: #c53030; white-space: pre-line; margin: 0; min-height: 18px; }
+.mensagem-ok { color: #2f6f4f; margin: 0; min-height: 18px; }
+
+/* ---------- Painel ---------- */
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 24px; background: #2f6f4f; color: #fff;
+}
+header h1 { margin: 0; font-size: 20px; }
+header button { background: rgba(255,255,255,.15); }
+nav { display: flex; gap: 4px; padding: 12px 24px 0; }
+nav a {
+  padding: 9px 14px; border-radius: 6px 6px 0 0; text-decoration: none;
+  color: #52606d; font-weight: 600; font-size: 14px;
+}
+nav a.ativa { background: #fff; color: #2f6f4f; }
+.dica { color: #6b7280; font-size: 14px; margin-top: -8px; }
+main { margin: 0 24px 24px; padding: 20px; background: #fff; border-radius: 0 8px 8px 8px; }
+
+#formulario {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid #e4e7eb;
+}
+.acoes-form { display: flex; gap: 8px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e4e7eb; }
+th { background: #f4f6f8; }
+td.acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.status { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+.status-AGENDADO { background: #e0f2fe; color: #075985; }
+.status-CONCLUIDO { background: #dcfce7; color: #166534; }
+.status-CANCELADO { background: #fee2e2; color: #991b1b; }

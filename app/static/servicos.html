@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PetAgenda - Serviços</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 PetAgenda</h1>
+    <div><span id="usuario-logado"></span> <button onclick="sair()">Sair</button></div>
+  </header>
+  <nav>
+    <a href="agendamentos.html">Agendamentos</a>
+    <a href="tutores.html">Tutores</a>
+    <a href="pets.html">Pets</a>
+    <a href="servicos.html" class="ativa">Serviços</a>
+  </nav>
+
+  <main>
+    <h2>Serviços</h2>
+    <p class="dica">Somente administradores podem cadastrar, alterar ou excluir serviços.</p>
+
+    <form id="formulario">
+      <label>Nome <input id="nome" required></label>
+      <label>Preço (R$) <input id="preco" type="number" step="0.01" required></label>
+      <label>Duração (minutos) <input id="duracao" type="number" step="1" required></label>
+      <div class="acoes-form">
+        <button type="submit" id="botao-salvar">Cadastrar</button>
+        <button type="button" class="secundario" onclick="limparFormulario()">Limpar</button>
+      </div>
+    </form>
+    <p id="mensagem"></p>
+
+    <table>
+      <thead>
+        <tr><th>Nome</th><th>Preço</th><th>Duração</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="servicos.js"></script>
+</body>
+</html>
