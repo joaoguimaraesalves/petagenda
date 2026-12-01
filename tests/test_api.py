@@ -63,13 +63,13 @@ def test_nao_permite_agendamentos_no_mesmo_horario(client, admin):  # RN09
     _, pet_id = criar_tutor_e_pet(client, admin)
     inicio = proximo_dia_util(10)
 
-    primeiro = client.post("/agendamentos", headers=admin, json={
-        "pet_id": pet_id, "servico_id": 1, "inicio": inicio.isoformat()})  # Banho: 60 min
+    dados = {"pet_id": pet_id, "servico_id": 1,   # Banho: 60 min
+             "inicio": inicio.isoformat()}
+    primeiro = client.post("/agendamentos", json=dados, headers=admin)
     assert primeiro.status_code == 201
 
-    meia_hora_depois = inicio.replace(minute=30)
-    segundo = client.post("/agendamentos", headers=admin, json={
-        "pet_id": pet_id, "servico_id": 1, "inicio": meia_hora_depois.isoformat()})
+    dados["inicio"] = inicio.replace(minute=30).isoformat()  # 10:30
+    segundo = client.post("/agendamentos", json=dados, headers=admin)
     assert segundo.status_code == 409
     assert "Horário já ocupado das 10:00 às 11:00" in segundo.json()["mensagem"]
 
