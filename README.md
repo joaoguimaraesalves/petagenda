@@ -137,7 +137,7 @@ petagenda/
 ├── tests/                       # Testes automatizados
 ├── Dockerfile                   # Imagem da API
 ├── docker-compose.yml           # Banco + API
-└── .env.example                 # Modelo de configuração
+└── .env.example                 # Modelo de configuração (copiar para .env)
 ```
 
 **Caminho de uma requisição** (ex.: criar agendamento):
