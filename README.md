@@ -237,7 +237,7 @@ Toda falha responde no mesmo formato:
 | RN09 | Sem sobreposição de horários | `AgendamentoRepositorio.buscar_conflitos` |
 | RN10 | Agendado → Concluído ou Cancelado | `regras.validar_mudanca_status` |
 | RN11 | Cancelar com 2h de antecedência | `regras.validar_cancelamento` |
-| RN12 | Não excluir com agendamento futuro | `AgendamentoRepositorio.existe_futuro` |
+| RN12 | Não excluir com agendamento futuro | `AgendamentoRepositorio.tutor_tem_futuros` (e `pet_`/`servico_tem_futuros`) |
 
 ---
 
